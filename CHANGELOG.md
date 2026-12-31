@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.8.0
+
+- Moji pasa a ser naranja: icono, panel y sugerencias. Si ya lo tenías instalado, conservas tu color; para ver el nuevo, elige Naranja en la paleta.
+- En la paleta, Naranja sustituye a Coral.
+
 ## 1.7.0
 
 - Kaomojis y símbolos: tienen su pestaña en el panel y salen al escribir, por ejemplo `:lenny` o `:grados`.

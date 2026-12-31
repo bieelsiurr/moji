@@ -45,7 +45,7 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="violet" id="panel">
+      <section className="explore" id="panel">
         <div>
           <h2>¿No te sale la palabra?</h2>
           <p>Busca con la vista. El panel de la extensión reúne todos los emojis por categorías, con tus recientes y tus favoritos a mano.</p>

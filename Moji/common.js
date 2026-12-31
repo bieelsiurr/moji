@@ -102,7 +102,7 @@ function remember(item){
 }
 function dark(){return prefs.theme==='dark'||prefs.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches}
 
-const colorDefaults={accent:'#6942ed',day:'#ffffff',night:'#191821'}
+const colorDefaults={accent:'#ff6a1a',day:'#ffffff',night:'#191821'}
 function palette(){
  const hex=k=>/^#[0-9a-f]{6}$/i.test(prefs[k])?prefs[k]:colorDefaults[k]
  const paper=hex(dark()?'night':'day'),brand=hex('accent')

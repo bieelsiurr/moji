@@ -277,7 +277,7 @@ function bindPanels(){
 
 
 const paletteButton=$('#palette')
-const choices=[['Violeta','#6942ed'],['Azul','#007aff'],['Turquesa','#0d9488'],['Verde','#42b75c'],['Ámbar','#ffb020'],['Coral','#ff5e43'],['Rosa','#ec4899'],['Grafito','#464654']]
+const choices=[['Naranja','#ff6a1a'],['Violeta','#6942ed'],['Azul','#007aff'],['Turquesa','#0d9488'],['Verde','#42b75c'],['Ámbar','#ffb020'],['Rosa','#ec4899'],['Grafito','#464654']]
 function updateColors(){
  const colors=applyPalette(document.body)
  document.documentElement.style.setProperty('background',colors.rim)
