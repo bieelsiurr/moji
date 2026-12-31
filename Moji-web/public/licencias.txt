@@ -1,3 +1,6 @@
+Moji es código abierto con licencia AGPL-3.0. Copyright © 2026 biel.
+Código: https://github.com/bieelsiurr/moji
+
 Moji usa estos recursos de terceros.
 
 Google Noto Emoji (Apache 2.0): https://github.com/googlefonts/noto-emoji. Dibujos adaptados a mosaicos WebP.

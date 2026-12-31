@@ -1,4 +1,4 @@
-MOJI 1.6.2 · Chrome de escritorio
+MOJI 1.6.3 · Chrome de escritorio
 
 1. Si usas el ZIP, extrae su contenido y conserva la carpeta Moji.
 2. En chrome://extensions activa el modo de desarrollador.
@@ -28,7 +28,7 @@ Gráficos adaptados a mosaicos WebP de 48 px.
 Apple © Apple Inc. Samsung One UI © Samsung Electronics, colección https://github.com/Msemaska/samsung-emojis
 Google Noto Emoji © Google, https://github.com/googlefonts/noto-emoji (Apache-2.0.txt).
 Twemoji © Twitter y colaboradores, https://github.com/jdecked/twemoji bajo CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-Las licencias de los datos no cubren todos los gráficos. No se ha verificado autorización de Apple ni Samsung para distribuir sus diseños, que siguen siendo suyos. Si redistribuyes Moji, revisa esos derechos o sustituye los recursos. Código fuente: https://github.com/bieelsiurr/moji
+Las licencias de los datos no cubren todos los gráficos. No se ha verificado autorización de Apple ni Samsung para distribuir sus diseños, que siguen siendo suyos. Si redistribuyes Moji, revisa esos derechos o sustituye los recursos. Código fuente, con licencia AGPL-3.0 (LICENSE.txt): https://github.com/bieelsiurr/moji. Copyright © 2026 biel.
 
 
 

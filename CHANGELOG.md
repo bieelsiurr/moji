@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.6.3
+
+- El código pasa a tener licencia AGPL-3.0: las versiones modificadas que se distribuyan también deben ser de código abierto.
+
 ## 1.6.2
 
 - Contacto de privacidad y textos de licencia actualizados para la versión pública.

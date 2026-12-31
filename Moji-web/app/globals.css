@@ -211,6 +211,10 @@ section[id] { scroll-margin-top: 0 }
 .bottom { display: flex; align-items: center; justify-content: space-between; width: min(90%, 1200px); margin: 0 auto; padding: 22px 0; color: var(--muted); font-size: .9rem }
 .bottom a { padding: 8px 0; transition: color .16s }
 .bottom a:hover { color: var(--accent) }
+.source { display: inline-flex; align-items: center; gap: 8px }
+.source svg { font-size: 1.15em; transition: rotate .3s var(--spring), scale .3s var(--spring) }
+.source:hover svg { rotate: -10deg; scale: 1.15 }
+.source small { margin-left: 4px; font-size: .86em; opacity: .8 }
 .sign { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-size: 1.15rem; font-weight: 720; letter-spacing: -.025em }
 .sign svg { font-size: .85em; transition: translate .3s var(--spring) }
 .sign:hover svg { translate: 3px -3px }
@@ -260,6 +264,8 @@ section[id] { scroll-margin-top: 0 }
   .intro { max-width: 290px; margin: 16px auto 26px }
   .tester { padding: 18px; border-radius: 24px }
   .tester textarea { font-size: 1.12rem }
+  .bottom { flex-wrap: wrap; gap: 4px 20px }
+  .source { order: 3; width: 100% }
   .examples span { width: 100%; margin: 0 0 2px }
   .examples button { padding: 0 11px; font-size: .9rem }
   .picker { padding: 14px; border-radius: 26px }
