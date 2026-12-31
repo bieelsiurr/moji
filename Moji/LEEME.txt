@@ -1,4 +1,4 @@
-MOJI 1.8.2 · Chrome de escritorio
+MOJI 1.8.3 · Chrome de escritorio
 
 1. Descomprime el ZIP y guarda la carpeta Moji donde no la vayas a borrar.
 2. En chrome://extensions activa el modo de desarrollador.

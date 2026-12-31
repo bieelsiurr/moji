@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.8.3
+
+- El fondo oscuro de serie es ahora un marrón a juego con el naranja. Si elegiste otro, se respeta.
+- La página de privacidad de la extensión tiene modo oscuro y sigue el tema de Moji.
+
 ## 1.8.2
 
 - El buscador del panel estrena el estilo de la web: sin borde, y responde al pasar el ratón, al pulsar y al escribir.

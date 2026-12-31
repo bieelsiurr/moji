@@ -102,7 +102,7 @@ function remember(item){
 }
 function dark(){return prefs.theme==='dark'||prefs.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches}
 
-const colorDefaults={accent:'#ff6a1a',day:'#ffffff',night:'#191821'}
+const colorDefaults={accent:'#ff6a1a',day:'#ffffff',night:'#211a18'}
 function palette(){
  const hex=k=>/^#[0-9a-f]{6}$/i.test(prefs[k])?prefs[k]:colorDefaults[k]
  const paper=hex(dark()?'night':'day'),brand=hex('accent')
@@ -129,12 +129,13 @@ function applyPalette(target){
 }
 
 Object.assign(defaults,colorDefaults);Object.assign(prefs,colorDefaults)
-// La bienvenida guardaba el morado aunque no se eligiera: se cambia una sola vez al naranja.
+// La bienvenida guardaba los colores de serie aunque no se eligieran: los antiguos se cambian una sola vez.
 async function loadPrefs(){
- const {orange,...saved}=await chrome.storage.local.get({...defaults,orange:false})
- if(!orange){
-  const change={orange:true}
-  if(saved.accent.toLowerCase()==='#6942ed')change.accent=saved.accent=colorDefaults.accent
+ const {orange,warm,...saved}=await chrome.storage.local.get({...defaults,orange:false,warm:false})
+ if(!orange||!warm){
+  const change={orange:true,warm:true}
+  if(!orange&&saved.accent.toLowerCase()==='#6942ed')change.accent=saved.accent=colorDefaults.accent
+  if(!warm&&saved.night.toLowerCase()==='#191821')change.night=saved.night=colorDefaults.night
   await chrome.storage.local.set(change)
  }
  return saved
