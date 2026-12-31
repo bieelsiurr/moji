@@ -35,6 +35,8 @@ kbd { font: inherit }
 .top { width: min(90%, 1200px); margin: 0 auto; display: flex; align-items: center }
 .top { padding: 26px 0 }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 1.85rem; font-weight: 840; letter-spacing: -.07em }
+.brand, .brand img, .theme, .top nav svg, .segments svg { flex: none }
+.top nav a, .sound, .segments button { white-space: nowrap }
 .sound { margin: 4px auto 0 12px; color: var(--muted); font-size: .92rem }
 .top nav { display: flex; gap: 6px; margin-right: 12px; font-size: .94rem; font-weight: 600 }
 .top nav a { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 15px; transition: background .16s, scale .25s var(--spring) }
@@ -96,7 +98,7 @@ kbd { font: inherit }
 ::placeholder { color: var(--muted); opacity: 1 }
 .bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; min-height: 44px }
 .bar span { margin-right: auto; font-size: .88rem; line-height: 1.35; color: var(--muted) }
-.main { --face: var(--accent); --edge: var(--accent-edge); --text: var(--on-accent); height: 46px; padding: 0 20px; font-size: .96rem; font-weight: 680 }
+.main { flex: none; --face: var(--accent); --edge: var(--accent-edge); --text: var(--on-accent); height: 46px; padding: 0 20px; font-size: .96rem; font-weight: 680 }
 .main.done { --face: var(--lime); --edge: #a4cc3a; --text: var(--deep) }
 .main:disabled { --face: var(--tint); --edge: var(--line); --text: var(--muted); cursor: default }
 .swap, .swap span { display: grid; place-items: center }
@@ -244,6 +246,8 @@ section[id] { scroll-margin-top: 0 }
 .policy code { color: var(--ink) }
 
 @media (min-width: 851px) and (max-width: 1220px) { .wrap { width: 68vw } }
+@media (min-width: 851px) and (max-width: 1160px) { .tabs button { min-width: 34px; padding: 0 8px } }
+@media (min-width: 851px) and (max-width: 950px) { .tabs .name { display: none } }
 @media (max-width: 850px) {
   .stickers { display: none }
   .violet, .looks, .install { grid-template-columns: minmax(0, 1fr) }
@@ -251,11 +255,15 @@ section[id] { scroll-margin-top: 0 }
   .how ol { grid-template-columns: minmax(0, 1fr); gap: 36px }
   .how li > div { margin-bottom: 16px }
 }
+@media (max-width: 700px) {
+  .sound { font-size: 0 }
+  .top nav { gap: 2px; margin-right: 8px }
+  .top nav a { padding: 10px }
+}
 @media (max-width: 560px) {
   .top { padding: 18px 0 }
   .brand { font-size: 1.5rem; gap: 8px }
   .brand img { width: 34px; height: 34px }
-  .sound { font-size: 0 }
   .top nav { margin-right: 6px; font-size: .88rem }
   .top nav a { padding: 10px 8px }
   .top nav a + a { display: none }
@@ -271,6 +279,14 @@ section[id] { scroll-margin-top: 0 }
   .picker { padding: 14px; border-radius: 26px }
   .tabs { margin-inline: -14px; padding-inline: 14px }
   .chat { padding: 18px 14px 14px }
+}
+@media (max-width: 350px) {
+  .main { padding: 0 14px }
+  .sound { margin-left: 0 }
+  .top nav svg, .segments svg { display: none }
+  .how li > div { gap: 5px }
+  .how kbd { min-width: 42px; height: 44px; padding: 0 10px }
+  .segments button { font-size: .88rem }
 }
 @media (hover: none) and (max-width: 850px) {
   .get { display: none }
