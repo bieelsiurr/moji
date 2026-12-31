@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.8.1
+
+- Moji estrena logo: una cara naranja riéndose.
+
 ## 1.8.0
 
 - Moji pasa a ser naranja: icono, panel y sugerencias. Si ya lo tenías instalado, conservas tu color; para ver el nuevo, elige Naranja en la paleta.
