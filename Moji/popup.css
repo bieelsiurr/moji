@@ -37,7 +37,7 @@ header img{width:31px}
 .field{border-radius:24px;margin:14px 0 5px;padding:0 14px}
 .field:focus-within{box-shadow:0 0 0 1.5px #8664ff66}
 #query{height:40px}
-#grid{height:354px;position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#9187ad55 transparent;overscroll-behavior:contain}
+#grid{height:311px;position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#9187ad55 transparent;overscroll-behavior:contain}
 article{margin:0}
 h2{font-size:13px;font-weight:650;letter-spacing:-.3px;color:var(--muted);margin:0;padding:12px 5px 6px;position:sticky;top:0;background:var(--paper);z-index:2}
 .chunk{display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:44px}
@@ -200,3 +200,12 @@ input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
 #gestures legend{padding:4px 0 7px}
 #settings #gestures label{flex:1;min-width:0;height:auto;padding:0;flex-direction:column;align-items:stretch;gap:5px;font-size:11.5px;color:var(--muted)}
 #gestures select{height:32px;padding:0 8px;font-size:12px;font-weight:570;color:var(--accent)}
+
+#modes{margin:8px 0 0;padding:3px;border-radius:14px}
+#modes button{height:31px;font-size:12.5px;border-radius:11px}
+.chunk[data-kind=kaomoji]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#grid .chunk[data-kind=kaomoji] button{font-size:13px;overflow:hidden}
+#grid .chunk[data-kind=kaomoji] button:hover{transform:none}
+#grid .chunk[data-kind=symbol] button{font-size:21px}
+nav .glyph{font:600 11px "Segoe UI","Segoe UI Symbol",system-ui;letter-spacing:-.5px;padding:0;white-space:nowrap;width:36px;border-radius:16px}
+nav .glyph.one{font-size:16px}

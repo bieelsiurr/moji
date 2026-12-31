@@ -218,13 +218,13 @@ function highlight(){
  root.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===chosen))
 }
 function open(ctx){
- results=search(ctx.q,5)
+ results=suggestions(ctx.q,5)
  if(!ctx.node&&ctx.el.maxLength>=0)results=results.filter(x=>ctx.el.value.length-ctx.token.length+x.emoji.length<=ctx.el.maxLength)
  if(!results.length)return close()
  if(!host){
   const font=new FontFace('MojiInter','url('+chrome.runtime.getURL('Inter.woff2')+')',{weight:'100 900'});document.fonts.add(font);font.load().catch(()=>{});host=document.createElement('div');root=host.attachShadow({mode:'closed'})
   host.style.cssText='all:initial!important;position:fixed!important;z-index:2147483647!important;display:block!important;'
-  const css=document.createElement('style');css.textContent="section{--z:1;zoom:var(--z);position:relative;box-sizing:content-box;width:min(286px,calc((100vw - 24px)/var(--z) - 14px));background:#fff;color:#262437;border:1px solid #8884;border-radius:24px;padding:6px;box-shadow:0 12px 44px #18142e30;font:13px MojiInter,system-ui;animation:show .13s ease-out;}main{max-height:calc(70vh/var(--z) - 42px);overflow:auto;scrollbar-width:thin;border-radius:17px}section,section.dark{background:var(--paper);color:var(--ink)}button{display:flex;align-items:center;width:100%;border:0;border-radius:17px;background:none;color:inherit;text-align:left;gap:10px;padding:8px 11px;cursor:pointer;font:inherit}button.on{background:var(--tint)}b{font-size:21px}span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}small{display:block;opacity:.62}footer{padding:7px 10px 4px;opacity:.68;font-size:11px}i{font-style:normal;visibility:hidden}.on i{visibility:visible}#grip{position:absolute;right:-3px;bottom:-3px;width:32px;height:32px;cursor:nwse-resize;touch-action:none;opacity:.4;transition:opacity .15s}#grip:before{content:'';position:absolute;right:12px;bottom:12px;width:9px;height:9px;border:solid;border-width:0 2px 2px 0;border-radius:0 0 9px}#grip:hover,.sizing #grip{opacity:1;color:var(--accent)}.up #grip{bottom:auto;top:-3px;cursor:nesw-resize}.up #grip:before{bottom:auto;top:12px;border-width:2px 2px 0 0;border-radius:0 9px 0 0}@media(prefers-reduced-motion:no-preference){@keyframes show{from{opacity:0;transform:translateY(4px)}}}"
+  const css=document.createElement('style');css.textContent="section{--z:1;zoom:var(--z);position:relative;box-sizing:content-box;width:min(286px,calc((100vw - 24px)/var(--z) - 14px));background:#fff;color:#262437;border:1px solid #8884;border-radius:24px;padding:6px;box-shadow:0 12px 44px #18142e30;font:13px MojiInter,system-ui;animation:show .13s ease-out;}main{max-height:calc(70vh/var(--z) - 42px);overflow:auto;scrollbar-width:thin;border-radius:17px}section,section.dark{background:var(--paper);color:var(--ink)}button{display:flex;align-items:center;width:100%;border:0;border-radius:17px;background:none;color:inherit;text-align:left;gap:10px;padding:8px 11px;cursor:pointer;font:inherit}button.on{background:var(--tint)}button:active{background:color-mix(in srgb,var(--accent) 26%,var(--paper))}b{font-size:21px;flex:none;max-width:60%;overflow:hidden}span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}small{display:block;opacity:.62}footer{padding:7px 10px 4px;opacity:.68;font-size:11px}i{font-style:normal;visibility:hidden}.on i{visibility:visible}#grip{position:absolute;right:-3px;bottom:-3px;width:32px;height:32px;cursor:nwse-resize;touch-action:none;opacity:.4;transition:opacity .15s}#grip:before{content:'';position:absolute;right:12px;bottom:12px;width:9px;height:9px;border:solid;border-width:0 2px 2px 0;border-radius:0 0 9px}#grip:hover,.sizing #grip{opacity:1;color:var(--accent)}.up #grip{bottom:auto;top:-3px;cursor:nesw-resize}.up #grip:before{bottom:auto;top:12px;border-width:2px 2px 0 0;border-radius:0 9px 0 0}@media(prefers-reduced-motion:no-preference){button{transition:scale .22s cubic-bezier(.3,1.6,.5,1),background .12s}button b{transition:scale .22s cubic-bezier(.3,1.6,.5,1)}button:active{scale:.965;transition-duration:.07s}button:active b{scale:.86;transition-duration:.07s}@keyframes show{from{opacity:0;transform:translateY(4px)}}}"
   const panel=document.createElement('section'),footer=document.createElement('footer');footer.textContent='↑ ↓ Elegir　 ↵ Insertar　 Esc Cerrar';const grip=document.createElement('div');grip.id='grip';panel.append(document.createElement('main'),footer,grip);root.append(css,panel);resizable(panel,grip)
  }
  if(closing){closing.cancel();closing=null}
@@ -239,10 +239,12 @@ function open(ctx){
   const btn=document.createElement('button')
   const arrow=document.createElement('i');arrow.textContent='↵';btn.append(document.createElement('b'),document.createElement('span'),arrow)
   paint(btn.firstChild,item)
-  const small=document.createElement('small');small.textContent=':'+item.name+':'
+  const small=document.createElement('small');small.textContent=':'+(item.kind&&prefs.lang==='en'?item.phrases[1].replaceAll(' ','_'):item.name)+':'
   btn.children[1].append(displayLabel(item),small)
   btn.onpointermove=e=>{if(e.movementX||e.movementY){chosen=i;highlight()}}
-  btn.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();insert(i)}
+  // Se inserta al soltar, para que se vea la pulsación y se pueda cancelar saliendo del botón.
+  btn.onpointerdown=e=>e.stopPropagation()
+  btn.onclick=e=>{e.preventDefault();e.stopPropagation();insert(i)}
   main.append(btn)
  })
  highlight()

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Moji · Emojis a tu estilo",
-  "version": "1.6.3",
+  "version": "1.7.0",
   "description": "Escribe :risa, cambia el diseño de tus emojis y muestra las banderas. Funciona sin conexión.",
   "minimum_chrome_version": "114",
   "permissions": [
@@ -25,6 +25,7 @@
       ],
       "js": [
         "data.js",
+        "texts.js",
         "common.js",
         "page.js"
       ],

@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.7.0
+
+- Kaomojis y símbolos: tienen su pestaña en el panel y salen al escribir, por ejemplo `:lenny` o `:grados`.
+- La lista de sugerencias reacciona al pulsar. El emoji se inserta al soltar el botón del ratón.
+- El ZIP lleva dentro la carpeta `Moji`, lista para cargarla en el navegador.
+
 ## 1.6.3
 
 - El código pasa a tener licencia AGPL-3.0: las versiones modificadas que se distribuyan también deben ser de código abierto.

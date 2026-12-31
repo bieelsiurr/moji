@@ -42,6 +42,6 @@ jobs:
             echo "$tag ya está publicada"
             exit 0
           fi
-          (cd Moji && zip -qr ../Moji.zip .)
+          zip -qr Moji.zip Moji
           node scripts/check.mjs --notes > notes.md
           gh release create "$tag" Moji.zip --target "$GITHUB_SHA" --title "Moji ${tag#v}" --notes-file notes.md

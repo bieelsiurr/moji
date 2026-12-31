@@ -9,15 +9,16 @@ Escribe `:risa` y sale 😂. Moji es una extensión para Chrome y otros navegado
 ## Qué hace
 
 - Sugiere emojis al escribir `:palabra` en los campos de texto de las webs.
+- Incluye kaomojis y símbolos: `:lenny` es ( ͡° ͜ʖ ͡°) y `:grados` es °.
 - Abre un panel con todos los emojis, recientes y favoritos. Clic inserta, clic derecho copia y Mayús + clic guarda. Los tres gestos se pueden cambiar.
 - Cambia el dibujo de los emojis en las páginas que lees y muestra las banderas en Windows.
 - Funciona sin conexión y no envía lo que escribes. Lee la [política de privacidad](https://moji.bieeel.com/privacidad).
 
 ## Instalar
 
-1. Descarga `Moji.zip` y descomprímelo en una carpeta que no vayas a borrar.
+1. Descarga `Moji.zip`, descomprímelo y guarda la carpeta `Moji` donde no la vayas a borrar.
 2. Abre `chrome://extensions` y activa el modo de desarrollador.
-3. Pulsa **Cargar descomprimida** y elige la carpeta que contiene `manifest.json`.
+3. Pulsa **Cargar descomprimida** y elige la carpeta `Moji`, la que contiene `manifest.json`.
 4. Recarga las pestañas que ya tenías abiertas.
 
 No se actualiza sola. Para cambiar de versión, sustituye los archivos de la carpeta y recarga Moji en `chrome://extensions`.

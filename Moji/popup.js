@@ -10,7 +10,7 @@ function button(container,label,fn){
  const b=document.createElement('button');b.textContent=label;b.onclick=fn;container.append(b);return b
 }
 let timeout
-const groups=[
+const emojiGroups=[
  ['recent','Recientes','M3 11a9 9 0 1 1 2 7M3 4v7h6M12 7v5l3 2'],
  ['fav','Favoritos','M12 21 3.5 12C-2 5 7 0 12 7 17 0 26 5 20.5 12Z'],
  ['Smileys & Emotion','Caras y emociones','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 14q4 6 8 0M9 8v1M15 8v1'],
@@ -23,6 +23,12 @@ const groups=[
  ['Symbols','Símbolos','M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z'],
  ['Flags','Banderas','M5 22V4c6-5 9 4 16 0v11c-7 4-10-5-16 0']
 ]
+const own=emojiGroups.slice(0,2)
+const kinds={emoji:'Emojis',kaomoji:'Kaomojis',symbol:'Símbolos'}
+const allGroups={emoji:emojiGroups,
+ kaomoji:[...own,['happy','Felices','^‿^'],['love','Amor','♥'],['sad','Tristes','T_T'],['angry','Enfadados','>_<'],['surprise','Sorpresa','O_O'],['gesture','Gestos','ツ'],['animals','Animales','ʕ•ᴥ•ʔ']],
+ symbol:[...own,['arrows','Flechas','→'],['math','Matemáticas','±'],['numbers','Números','½'],['money','Monedas y marcas','€'],['punctuation','Puntuación','«»'],['shapes','Formas','★'],['letters','Letras','Ω']]}
+let mode='emoji',groups=emojiGroups
 const nav=$('nav'), noMotion=matchMedia('(prefers-reduced-motion: reduce)')
 let panels=[],dirty=false
 function track(){
@@ -30,12 +36,25 @@ function track(){
  for(const b of nav.children)b.classList.toggle('on',b.dataset.key===current?.dataset.key)
 }
 grid.onscroll=track
+function setupModes(){
+ for(const [id,title] of Object.entries(kinds)){
+  const b=button($('#modes'),tr(title),()=>{
+   if(id===mode)return
+   mode=id;groups=allGroups[id]
+   for(const node of $('#modes').children)node.setAttribute('aria-pressed',String(node===b))
+   setupNav();draw()
+   motion(grid,{opacity:[.4,1],transform:['translateY(5px)','translateY(0px)']},.2)
+  })
+  b.setAttribute('aria-pressed',String(id===mode))
+ }
+}
 function setupNav(){
+ nav.replaceChildren()
  for(const [key,title,path] of groups){
   const b=button(nav,'',()=>{
    if(query.value||dirty){query.value='';draw()}
    const target=panels.find(x=>x.dataset.key===key)
-   if(!target)return message(key==='fav'?favHelp():'Aún no has usado ningún emoji')
+   if(!target)return message(key==='fav'?favHelp():mode==='emoji'?'Aún no has usado ningún emoji':'Todavía no hay nada aquí')
    const y=target.offsetTop
    if(Math.abs(y-grid.scrollTop)>grid.clientHeight){
     grid.scrollTo({top:y,behavior:'instant'})
@@ -43,24 +62,25 @@ function setupNav(){
    }else grid.scrollTo({top:y,behavior:noMotion.matches?'instant':'smooth'})
   })
   b.dataset.key=key;b.title=tr(title);b.setAttribute('aria-label',tr(title))
+  if(!/^M/.test(path)){b.textContent=path;b.classList.add('glyph');b.classList.toggle('one',path.length===1);continue}
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
  }
 }
 // Flechas para moverse por la cuadrícula, conservando la columna entre secciones.
 function moveFocus(e){
- const now=e.target.closest('button'),delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key]
+ const now=e.target.closest('button'),delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key],vertical=/Up|Down/.test(e.key)
  if(!now||!delta)return
  e.preventDefault()
- const chunks=[...grid.querySelectorAll('.chunk')],at=chunks.indexOf(now.parentElement),cells=now.parentElement.children
- const i=Array.prototype.indexOf.call(cells,now),column=i%8,lastRow=Math.floor((cells.length-1)/8)
- let target=cells[i+delta]
- if(!target&&delta===8&&Math.floor(i/8)<lastRow)target=cells[cells.length-1]
+ const chunks=[...grid.querySelectorAll('.chunk')],at=chunks.indexOf(now.parentElement),cells=now.parentElement.children,cols=+now.parentElement.dataset.cols
+ const i=Array.prototype.indexOf.call(cells,now),column=i%cols,lastRow=Math.floor((cells.length-1)/cols)
+ let target=cells[i+(vertical?delta*cols:delta)]
+ if(!target&&vertical&&delta>0&&Math.floor(i/cols)<lastRow)target=cells[cells.length-1]
  if(!target){
-  const next=chunks[at+Math.sign(delta)]
+  const next=chunks[at+delta]
   if(!next){if(delta<0)query.focus();return}
   if(next.render){lazy.unobserve(next);next.render();next.render=null}
-  const n=next.children.length
-  target=next.children[delta===1?0:delta===-1?n-1:delta===8?Math.min(column,n-1):Math.min(Math.floor((n-1)/8)*8+column,n-1)]
+  const n=next.children.length,size=+next.dataset.cols,there=Math.min(column,size-1)
+  target=next.children[!vertical?delta>0?0:n-1:delta>0?Math.min(there,n-1):Math.min(Math.floor((n-1)/size)*size+there,n-1)]
  }
  target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})
 }
@@ -125,22 +145,26 @@ function setupGestures(){
 }
 function draw(){
  lazy.disconnect();dirty=false;grid.replaceChildren();panels=[]
- const q=query.value.trim(),items=search(q,Infinity)
- for(const [key,title] of q?[['results','Resultados']]:groups){
-  const list=q?items:['recent','fav'].includes(key)?prefs[key].map(resolveEmoji).filter(Boolean):items.filter(x=>x.category===key||key==='People & Body'&&x.category==='Component')
+ const q=query.value.trim(),items=q||mode==='emoji'?search(q,Infinity):[]
+ const listOf=key=>['recent','fav'].includes(key)?prefs[key].map(resolveItem).filter(x=>x&&(x.kind||'emoji')===mode):
+  mode==='emoji'?items.filter(x=>x.category===key||key==='People & Body'&&x.category==='Component'):texts.filter(x=>x.kind===mode&&x.category===key)
+ // Al buscar, primero la pestaña abierta y debajo lo que haya en las otras.
+ const sections=q?[mode,...Object.keys(kinds).filter(k=>k!==mode)].map(k=>[k,k===mode?'Resultados':kinds[k],k==='emoji'?items:searchText(q,k)]):groups.map(([key,title])=>[key,title,listOf(key)])
+ for(const [key,title,list] of sections){
   if(!list.length)continue
   const panel=document.createElement('article'),heading=document.createElement('h2')
   panel.dataset.key=key;heading.textContent=tr(title)
   panel.append(heading);grid.append(panel);panels.push(panel)
-  for(let n=0;n<list.length;n+=64){
-   const chunk=document.createElement('div'),part=list.slice(n,n+64)
-   chunk.className='chunk';chunk.style.height=Math.ceil(part.length/8)*44+'px'
+  const kind=list[0].kind||'emoji',cols=kind==='kaomoji'?3:8,step=cols*8
+  for(let n=0;n<list.length;n+=step){
+   const chunk=document.createElement('div'),part=list.slice(n,n+step)
+   chunk.className='chunk';chunk.dataset.kind=kind;chunk.dataset.cols=cols;chunk.style.height=Math.ceil(part.length/cols)*44+'px'
    panel.append(chunk)
    const render=()=>{
     for(const item of part){
      const b=button(chunk,'',e=>act(prefs[e.shiftKey?'shift':'click'],item,key))
      const glyph=document.createElement('span');paint(glyph,item);b.append(glyph)
-     b.title=displayLabel(item)+' · :'+item.name+':'
+     b.title=displayLabel(item)+(item.kind?'':' · :'+item.name+':')
      b.setAttribute('aria-label',b.title)
      b.dataset.emoji=item.emoji
      b.classList.toggle('saved',prefs.fav.includes(item.emoji))
@@ -308,7 +332,7 @@ async function startPicker(){
  $('#guide').onclick=async()=>{await hidePanel();startWizard(true)}
  const theme=()=>document.body.classList.toggle('dark',dark())
  theme();setupColors();styleButtons()
- setupNav()
+ setupModes();setupNav()
  query.oninput=draw
  query.onkeydown=e=>{
   if(e.key==='Enter'&&query.value.trim())$('#grid button')?.click()

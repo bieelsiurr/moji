@@ -40,6 +40,31 @@ const base=catalog.map(([emoji,label,name,tags,category,i,variants])=>{
  return item
 })
 function resolveEmoji(s){return db.get(clean(s))}
+// Kaomojis y símbolos: se insertan como texto y no dependen del estilo de emoji.
+const texts=[]
+for(const [kind,groups] of Object.entries(textData))for(const [category,lines] of Object.entries(groups))for(const line of lines.trim().split('\n')){
+ const [emoji,label,english,tags]=line.split('\t')
+ texts.push({emoji,label,english,kind,category,name:norm(label).replaceAll(' ','_'),keys:norm(label+' '+english+' '+tags).split(' '),phrases:[norm(label),norm(english)]})
+}
+const textMap=new Map(texts.map(x=>[x.emoji,x]))
+function resolveItem(s){return textMap.get(s)||resolveEmoji(s)}
+function searchText(raw,kind){
+ const query=norm(raw),parts=query.split(' '),ranked=[]
+ if(!query)return []
+ for(const item of texts){
+  if(kind&&item.kind!==kind)continue
+  const exact=item.emoji===raw.trim()||item.phrases.includes(query)
+  if(!exact&&!parts.every(p=>item.keys.some(k=>k.startsWith(p))))continue
+  ranked.push([exact?3:item.phrases.some(x=>x.startsWith(query))?2:parts.every(p=>item.keys.includes(p))?1:0,item])
+ }
+ return ranked.sort((a,b)=>b[0]-a[0]).map(([rank,item])=>({...item,rank}))
+}
+// Sugerencias al escribir: primero emojis; hasta dos textos si la palabra es exactamente suya.
+function suggestions(query,limit){
+ const found=norm(query).length<2?[]:searchText(query).filter(x=>x.rank===3||x.rank===1||x.keys.includes(norm(query))),emojis=search(query,limit)
+ const extra=found.slice(0,Math.max(2,limit-emojis.length))
+ return [...emojis.slice(0,limit-extra.length),...extra]
+}
 function search(raw,limit=60,category=''){
  const query=norm(raw), parts=query.split(' '), ranked=[]
  for(const item of base){
@@ -58,6 +83,11 @@ function search(raw,limit=60,category=''){
  return ranked.sort((a,b)=>b[0]-a[0]).slice(0,limit).map(x=>x[1])
 }
 function paint(el,item,style=prefs.style,size='1.13em'){
+ if(item.kind){
+  el.textContent=item.emoji
+  el.style.cssText='display:inline-block!important;min-width:'+size+'!important;text-align:center!important;white-space:nowrap!important;font-family:"Segoe UI","Segoe UI Symbol",system-ui,sans-serif!important;font-weight:400!important;'+(item.kind==='kaomoji'?'font-size:13px!important;line-height:1.7!important;':'line-height:'+size+'!important;')
+  return
+ }
  const {i,emoji,flag}=item
  el.textContent=emoji
  let native=style==='native'||style==='windows'
@@ -100,4 +130,4 @@ function applyPalette(target){
 
 Object.assign(defaults,colorDefaults);Object.assign(prefs,colorDefaults)
 
-function displayLabel(item){return prefs.lang==="en"?englishLabels[clean(item.emoji)]||item.name.replaceAll("_"," "):item.label}
+function displayLabel(item){if(item.kind)return prefs.lang==='en'?item.english:item.label;return prefs.lang==="en"?englishLabels[clean(item.emoji)]||item.name.replaceAll("_"," "):item.label}

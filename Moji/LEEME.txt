@@ -1,6 +1,6 @@
-MOJI 1.6.3 · Chrome de escritorio
+MOJI 1.7.0 · Chrome de escritorio
 
-1. Si usas el ZIP, extrae su contenido y conserva la carpeta Moji.
+1. Descomprime el ZIP y guarda la carpeta Moji donde no la vayas a borrar.
 2. En chrome://extensions activa el modo de desarrollador.
 3. Pulsa Cargar descomprimida y elige Moji, donde está manifest.json.
 4. Recarga las webs abiertas. Fija Moji desde el icono del puzle.
@@ -8,6 +8,7 @@ MOJI 1.6.3 · Chrome de escritorio
 Al abrir Moji por primera vez, completa la guía o pulsa Saltar. Puedes repetirla en Ajustes → Configuración inicial. Alt+Mayús+E (Comando+Mayús+E en Mac) abre el panel si el navegador asignó la combinación. Ajustes → Atajo para abrir Moji → Cambiar muestra la página de atajos del navegador. La guía no cambia ese atajo, tus favoritos, tus recientes ni los dominios excluidos.
 
 Prueba en un cuadro de texto de una web normal. Escribe :risa, :fuego o :espana al principio o después de un espacio. Elige con las flechas y confirma con Intro, Tab o un clic. Esc cierra las sugerencias.
+También hay kaomojis y símbolos: prueba :lenny o :grados, o abre sus pestañas en el panel. Se insertan como texto y no cambian con el diseño elegido.
 Para cambiar el tamaño del cuadro de sugerencias, arrastra su esquina (doble clic la restablece) o usa el control de Aspecto, en el botón de la paleta.
 Pulsa la paleta para elegir el color principal y el fondo del tema actual. Admite códigos HEX de seis dígitos. Los fondos claro y oscuro se guardan por separado.
 En el panel, el clic inserta el emoji en el último campo de texto que hayas usado en la página, el clic derecho lo copia y Mayús + clic lo guarda o lo quita de favoritos. Puedes cambiar los tres gestos en Ajustes → Al pulsar un emoji. Si no hay dónde insertarlo, se copia. Con Ajustes → Añadir un espacio tras el emoji puedes seguir escribiendo sin pulsar la barra; está desactivado de inicio. La búsqueda admite nombres en español e inglés.
