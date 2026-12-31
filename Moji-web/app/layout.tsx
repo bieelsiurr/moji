@@ -14,9 +14,9 @@ const description =
   'Escribe dos puntos y una palabra para encontrar tu emoji en español o en inglés. Pruébalo aquí, sin instalar nada.'
 
 export const metadata: Metadata = {
-  title: { default: 'Moji · De :risa a 😂', template: '%s · Moji' },
+  title: { default: 'Moji — De :risa a 😂', template: '%s — Moji' },
   description,
-  openGraph: { title: 'Moji · De :risa a 😂', description, type: 'website', locale: 'es_ES', siteName: 'Moji' },
+  openGraph: { title: 'Moji — De :risa a 😂', description, type: 'website', locale: 'es_ES', siteName: 'Moji' },
   twitter: { card: 'summary_large_image' },
 }
 
