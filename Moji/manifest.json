@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Moji · Emojis a tu estilo",
+  "version": "1.6.2",
+  "description": "Escribe :risa, cambia el diseño de tus emojis y muestra las banderas. Funciona sin conexión.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Moji"
+  },
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "data.js",
+        "common.js",
+        "page.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "art/*.webp",
+        "Inter.woff2"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+E",
+        "mac": "Command+Shift+E"
+      }
+    }
+  }
+}

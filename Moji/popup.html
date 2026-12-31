@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Moji</title><link rel="stylesheet" href="popup.css">
+<header><img width="34" src="48.png" alt="">Moji<button id="style" aria-label="Cambiar estilo" aria-expanded="false"><b></b><span></span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button><button id="palette" aria-label="Aspecto" title="Aspecto" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 0 20c4 0 0-5 3-6h3c6 0 5-14-6-14Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.5"/><circle cx="10" cy="7.5" r="1.5"/><circle cx="15" cy="7.5" r="1.5"/><circle cx="18" cy="11.5" r="1.5"/></g></svg></button><button id="config" aria-label="Ajustes" title="Ajustes" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button></header>
+<main>
+<div class="field"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Buscar emoji" autofocus></div>
+<div id="grid"></div><nav aria-label="Categorías"></nav>
+<footer><span id="hint" role="status"></span></footer></main>
+<div id="layer" hidden><div id="card" role="dialog" aria-labelledby="heading">
+<div id="caption"><div id="heading"></div><button id="dismiss" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8m0-8-8 8"/></svg></button></div>
+<div id="colors" hidden>
+<div id="demo"><div><strong>😂</strong><div>cara llorando de risa<small>:joy:</small></div><b>↵</b></div></div>
+<div id="sizeRow"><span>Tamaño de las sugerencias</span><input type="range" id="size" min="80" max="150" step="5" aria-label="Tamaño de las sugerencias"><output id="sizeValue" for="size"></output></div>
+<div id="swatches"></div>
+<div class="colorRow" data-key="accent"><span>Color principal</span><input type="text" aria-label="Código del color principal" maxlength="7" spellcheck="false"><input type="color" aria-label="Elegir color principal"></div>
+<div class="colorRow" data-key="background"><span id="modeLabel">Fondo</span><input type="text" aria-label="Código del fondo" maxlength="7" spellcheck="false"><input type="color" aria-label="Elegir fondo"></div>
+<p>Los cambios se guardan al instante. El texto se ajusta al contraste del fondo.</p>
+<button id="resetColors">Restablecer aspecto</button></div>
+<div id="styles"></div><div id="settings">
+<label id="siteLabel" hidden><span id="site"></span><input type="checkbox" id="enabled"></label>
+<label>Autocompletar con :texto<input type="checkbox" id="complete"></label>
+<label>Añadir un espacio tras el emoji<input type="checkbox" id="space"></label>
+<label>Cambiar el diseño en el texto<input type="checkbox" id="replace"></label>
+<label>Mostrar banderas de países<input type="checkbox" id="flags"></label>
+<div class="pref">Tono de piel<div id="tone"></div></div>
+<div class="pref">Tema<div id="theme"></div></div>
+<fieldset id="gestures"><legend>Al pulsar un emoji</legend><label>Clic<select data-key="click"></select></label><label>Clic derecho<select data-key="menu"></select></label><label>Mayús + clic<select data-key="shift"></select></label></fieldset>
+<div class="setting"><span>Idioma</span><select id="lang" aria-label="Idioma"><option value="es">Español</option><option value="en">English</option></select></div><div class="setting"><span>Atajo para abrir Moji</span><kbd id="binding"></kbd><button id="change">Cambiar</button></div><div id="actions"><button id="guide">Configuración inicial</button><button id="clear">Borrar recientes</button></div><a id="privacy" href="privacidad.html" target="_blank" rel="noopener">Privacidad</a></div></div></div>
+<div id="welcome" hidden><div id="wtop"><img src="48.png" alt="">Moji<div id="progress"></div></div><div id="stage" aria-live="polite"></div><div id="steps"><button id="back"></button><button id="next"></button></div><button id="skip"></button><div id="note" hidden></div></div><script src="motion.js"></script>
+
+<script src="data.js"></script><script src="common.js"></script><script src="popup.js"></script><script src="wizard.js"></script></html>
+

@@ -1,0 +1,21 @@
+# Cambios
+
+## 1.6.2
+
+- Contacto de privacidad y textos de licencia actualizados para la versión pública.
+- Al insertar desde el panel, el emoji ya no puede acabar en otro campo si estabas escribiendo dentro de un marco.
+- Primera versión en GitHub.
+
+## 1.6.1
+
+- Opción para añadir un espacio tras el emoji.
+
+## 1.6.0
+
+- En el panel, el clic inserta el emoji en la página, el clic derecho lo copia y Mayús + clic lo guarda en favoritos. Los tres gestos se pueden cambiar en Ajustes.
+
+## 1.5.3
+
+- Las sugerencias cambian de tamaño arrastrando la esquina o desde Aspecto.
+- Guía inicial nueva, con un campo para probar los atajos.
+- Corregida la inserción en editores Slate, como el que usa Discord.

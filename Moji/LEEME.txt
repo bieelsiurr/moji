@@ -1,0 +1,35 @@
+MOJI 1.6.2 · Chrome de escritorio
+
+1. Si usas el ZIP, extrae su contenido y conserva la carpeta Moji.
+2. En chrome://extensions activa el modo de desarrollador.
+3. Pulsa Cargar descomprimida y elige Moji, donde está manifest.json.
+4. Recarga las webs abiertas. Fija Moji desde el icono del puzle.
+
+Al abrir Moji por primera vez, completa la guía o pulsa Saltar. Puedes repetirla en Ajustes → Configuración inicial. Alt+Mayús+E (Comando+Mayús+E en Mac) abre el panel si el navegador asignó la combinación. Ajustes → Atajo para abrir Moji → Cambiar muestra la página de atajos del navegador. La guía no cambia ese atajo, tus favoritos, tus recientes ni los dominios excluidos.
+
+Prueba en un cuadro de texto de una web normal. Escribe :risa, :fuego o :espana al principio o después de un espacio. Elige con las flechas y confirma con Intro, Tab o un clic. Esc cierra las sugerencias.
+Para cambiar el tamaño del cuadro de sugerencias, arrastra su esquina (doble clic la restablece) o usa el control de Aspecto, en el botón de la paleta.
+Pulsa la paleta para elegir el color principal y el fondo del tema actual. Admite códigos HEX de seis dígitos. Los fondos claro y oscuro se guardan por separado.
+En el panel, el clic inserta el emoji en el último campo de texto que hayas usado en la página, el clic derecho lo copia y Mayús + clic lo guarda o lo quita de favoritos. Puedes cambiar los tres gestos en Ajustes → Al pulsar un emoji. Si no hay dónde insertarlo, se copia. Con Ajustes → Añadir un espacio tras el emoji puedes seguir escribiendo sin pulsar la barra; está desactivado de inicio. La búsqueda admite nombres en español e inglés.
+Para ver solo banderas de países, desactiva el cambio de diseño en el texto y deja activadas las banderas. Si una página presenta problemas, desactiva Moji para ese dominio desde Ajustes y recarga.
+Para desinstalar, elimina Moji en chrome://extensions y recarga las páginas.
+
+Alcance y privacidad
+Consulta la política completa en privacidad.html o desde Ajustes → Privacidad.
+Moji necesita acceso a las páginas HTTP y HTTPS para detectar los atajos y presentar los emojis. El procesamiento es local. Solo guarda preferencias, dominios desactivados, favoritos y hasta 32 emojis recientes en el navegador. No envía texto ni realiza solicitudes a servidores externos.
+El cambio de diseño se aplica a emojis Unicode del texto de lectura. Moji no modifica el contenido enviado, imágenes de emojis, lienzos, código ni campos de escritura. Algunos editores personalizados gestionan sus propios atajos o gestionan el cursor de forma no estándar y pueden ser incompatibles. Las páginas internas de Chrome y la Chrome Web Store están restringidas.
+Windows usa Segoe UI Emoji del sistema. En Windows, Nativo puede verse igual. Las banderas nacionales usan Twemoji en estos modos si se activa la corrección. Cuando falta un dibujo en Apple, Samsung o Twemoji, se usa Google.
+
+Recursos
+Motion (MIT), ver Motion-LICENSE.txt.
+Inter variable, licencia SIL Open Font License (Inter-LICENSE.txt).
+Catálogo emoji-datasource 16.0.0 de Cal Henderson y colaboradores, https://github.com/iamcal/emoji-data (EmojiData.txt). Etiquetas y palabras clave de Emojibase, Miles Johnson y colaboradores, https://github.com/milesj/emojibase (Emojibase.txt).
+Gráficos adaptados a mosaicos WebP de 48 px.
+Apple © Apple Inc. Samsung One UI © Samsung Electronics, colección https://github.com/Msemaska/samsung-emojis
+Google Noto Emoji © Google, https://github.com/googlefonts/noto-emoji (Apache-2.0.txt).
+Twemoji © Twitter y colaboradores, https://github.com/jdecked/twemoji bajo CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Las licencias de los datos no cubren todos los gráficos. No se ha verificado autorización de Apple ni Samsung para distribuir sus diseños, que siguen siendo suyos. Si redistribuyes Moji, revisa esos derechos o sustituye los recursos. Código fuente: https://github.com/bieelsiurr/moji
+
+
+
+
