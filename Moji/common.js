@@ -129,5 +129,15 @@ function applyPalette(target){
 }
 
 Object.assign(defaults,colorDefaults);Object.assign(prefs,colorDefaults)
+// La bienvenida guardaba el morado aunque no se eligiera: se cambia una sola vez al naranja.
+async function loadPrefs(){
+ const {orange,...saved}=await chrome.storage.local.get({...defaults,orange:false})
+ if(!orange){
+  const change={orange:true}
+  if(saved.accent.toLowerCase()==='#6942ed')change.accent=saved.accent=colorDefaults.accent
+  await chrome.storage.local.set(change)
+ }
+ return saved
+}
 
 function displayLabel(item){if(item.kind)return prefs.lang==='en'?item.english:item.label;return prefs.lang==="en"?englishLabels[clean(item.emoji)]||item.name.replaceAll("_"," "):item.label}

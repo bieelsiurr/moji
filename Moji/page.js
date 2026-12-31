@@ -336,7 +336,7 @@ for(const type of ['resize','scroll'])window.addEventListener(type,()=>{
  if(box.bottom<0||box.top>innerHeight)return close()
  place(ctx)
 },true)
-chrome.storage.local.get(defaults).then(p=>{Object.assign(prefs,p);refresh()})
+loadPrefs().then(p=>{Object.assign(prefs,p);refresh()})
 chrome.storage.onChanged.addListener(changes=>{
  for(const k in changes)prefs[k]=changes[k].newValue??defaults[k]
  if(session){const panel=root.querySelector('section');applyPalette(panel);if('size'in changes){panel.style.setProperty('--z',fitSize(prefs.size));place(session)}}

@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.8.2
+
+- El buscador del panel estrena el estilo de la web: sin borde, y responde al pasar el ratón, al pulsar y al escribir.
+- El morado que venía de serie pasa a naranja una sola vez. Los demás colores se respetan, y el violeta sigue en la paleta.
+
 ## 1.8.1
 
 - Moji estrena logo: una cara naranja riéndose.

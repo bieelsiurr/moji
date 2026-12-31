@@ -12,7 +12,7 @@ export default function Privacy() {
     <main className="doc policy">
       <Link prefetch={false} className="back key" href="/"><FiArrowLeft aria-hidden />Volver a la demo</Link>
       <h1>Política de privacidad</h1>
-      <small>Extensión de escritorio · Versión 1.8.1 · 31 de diciembre de 2026</small>
+      <small>Extensión de escritorio · Versión 1.8.2 · 31 de diciembre de 2026</small>
       <aside>Moji procesa el texto en tu navegador. No lo envía a nuestros servidores ni a terceros. No requiere cuenta y no incorpora publicidad, analítica ni seguimiento.</aside>
       <h2>Qué información utiliza</h2>
       <p>En las páginas compatibles en las que esté activa, Moji analiza el texto visible y los cambios del documento para detectar emojis y banderas. Para poder mostrarlos, también puede recorrer texto del documento que no esté en pantalla. El cambio de diseño es local.</p>

@@ -156,7 +156,7 @@ async function finish(mode){
  query.focus()
 }
 async function boot(){
- Object.assign(prefs,await chrome.storage.local.get(defaults))
+ Object.assign(prefs,await loadPrefs())
  if(!styles[prefs.style])prefs.style=defaults.style
  shortcut=(await chrome.commands.getAll()).find(c=>c.name==='_execute_action')?.shortcut||''
  back.onclick=()=>{if(step){step--;renderStep(true,-1)}else finish('cancel')}
