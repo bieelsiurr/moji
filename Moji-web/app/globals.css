@@ -190,11 +190,11 @@ section[id] { scroll-margin-top: 0 }
 /* Instalación */
 .install {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px clamp(32px, 6vw, 88px); align-items: center;
-  padding: clamp(56px, 8vw, 104px) max(5vw, calc((100vw - 1200px) / 2)); background: var(--lime); color: var(--deep); --accent: #8f2f04; color-scheme: light;
+  padding: clamp(56px, 8vw, 104px) max(5vw, calc((100vw - 1200px) / 2)); background: #ffd8c0; color: var(--deep); --accent: #8f2f04; color-scheme: light;
 }
 .install img { display: block; margin-bottom: 24px; rotate: -8deg }
 .install h2 + p { margin-top: 16px; max-width: 36ch; font-size: 1.12rem }
-.get { --face: var(--deep); --edge: #120602; --text: #fff; display: inline-flex; align-items: center; gap: 10px; height: 54px; margin-top: 28px; padding: 0 24px; font-size: 1.08rem }
+.get { --face: var(--brand); --edge: var(--brand-edge); --text: var(--on-brand); display: inline-flex; align-items: center; gap: 10px; height: 54px; margin-top: 28px; padding: 0 24px; font-size: 1.08rem }
 .get svg { font-size: 1.2em; transition: translate .3s var(--spring) }
 .get:hover svg { translate: 0 3px }
 .phone { display: none; margin-top: 24px; font-weight: 680 }
@@ -203,7 +203,7 @@ section[id] { scroll-margin-top: 0 }
 .install li { position: relative; padding-left: 62px; counter-increment: step }
 .install li::before {
   content: counter(step); position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 42px; height: 42px;
-  border-radius: 13px; background: #fff; box-shadow: 0 4px 0 #b9d95a; font-size: 1.1rem; font-weight: 720;
+  border-radius: 13px; background: #fff; box-shadow: 0 4px 0 #eab291; font-size: 1.1rem; font-weight: 720;
 }
 .install h3 { font-size: 1.2rem; font-weight: 720; letter-spacing: -.04em }
 .install li p { max-width: 50ch }
